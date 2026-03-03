@@ -1,0 +1,3528 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>嘉为联合 | 中国肉牛产业数字化引领者</title>
+    
+    <!-- 滚动进度指示器 -->
+    <div class="scroll-progress"></div>
+    
+    <!-- 返回顶部按钮 -->
+    <div class="back-to-top">↑</div>
+    
+    <style>
+        :root {
+            --primary-color: #1B3B5A;
+            --primary-dark: #0D2840;
+            --primary-light: #2E5A7A;
+            --accent-color: #4A90E2;
+            --accent-light: #6BB3F0;
+            --accent-dark: #3A70A8;
+            --text-dark: #1B2631;
+            --text-light: #5D6D7E;
+            --white: #FFFFFF;
+            --light-bg: #F8F9FB;
+            --gradient-primary: linear-gradient(135deg, #1B3B5A 0%, #2E5A7A 50%, #4A90E2 100%);
+            --gradient-hero: linear-gradient(135deg, #0D2840 0%, #1B3B5A 30%, #2E5A7A 70%, #4A90E2 100%);
+            --gradient-accent: linear-gradient(135deg, #2E5A7A 0%, #4A90E2 100%);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* 滚动进度指示器 */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #4A90E2, #6BB3F0);
+            z-index: 9999;
+            width: 0%;
+            transition: width 0.1s ease;
+        }
+
+        /* 返回顶部按钮 */
+        .back-to-top {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #4A90E2, #6BB3F0);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 9998;
+            box-shadow: 0 4px 15px rgba(74, 144, 226, 0.3);
+            font-size: 1.5rem;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(74, 144, 226, 0.4);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.7;
+            color: var(--text-dark);
+            background-color: var(--white);
+            overflow-x: hidden;
+        }
+
+        /* Modern Header - 颜色对比优化版 */
+        header {
+            background: rgba(255, 255, 255, 0.99);
+            backdrop-filter: blur(10px);
+            padding: 0.6rem 2rem;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(27, 59, 90, 0.1);
+            transition: all 0.3s ease;
+            border-bottom: 1px solid rgba(74, 144, 226, 0.1);
+        }
+
+        .header-container {
+            max-width: 1215px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2rem;
+            padding: 0 2rem;
+            height: 130px;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 800;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            font-size: 2rem;
+            filter: drop-shadow(2px 2px 4px rgba(27, 59, 90, 0.2));
+        }
+
+        .logo-img {
+            height: auto;
+            width: 30%;
+            max-height: 77px;
+            object-fit: contain;
+            transform: scale(1.976);
+        }
+
+        nav {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        nav a {
+            color: #1B3B5A;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.95rem;
+            position: relative;
+            padding: 0.5rem 0;
+            transition: color 0.3s ease, transform 0.3s ease;
+            letter-spacing: 0.5px;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #4A90E2, #6BB3F0);
+            transition: width 0.3s ease;
+            box-shadow: 0 2px 8px rgba(74, 144, 226, 0.4);
+        }
+
+        nav a:hover {
+            color: #4A90E2;
+            transform: translateY(-2px);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* SaaS平台按钮 - 科技蓝增强版 */
+        nav a[href*="rCvJIikypMQ"] {
+            background: linear-gradient(135deg, #4A90E2 0%, #2E5A7A 100%);
+            color: white;
+            padding: 0.7rem 1.8rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 15px rgba(74, 144, 226, 0.3), 0 0 10px rgba(74, 144, 226, 0.1);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        nav a[href*="rCvJIikypMQ"]::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        nav a[href*="rCvJIikypMQ"]:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(74, 144, 226, 0.4), 0 0 20px rgba(74, 144, 226, 0.2);
+        }
+
+        nav a[href*="rCvJIikypMQ"]:hover::before {
+            left: 100%;
+        }
+
+        /* 活牛产业合伙人平台按钮 - 科技紫增强版 */
+        nav a[href*="lx4c5DVDLGY"] {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 0.7rem 1.8rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3), 0 0 10px rgba(102, 126, 234, 0.1);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        nav a[href*="lx4c5DVDLGY"]::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        nav a[href*="lx4c5DVDLGY"]:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4), 0 0 20px rgba(102, 126, 234, 0.2);
+        }
+
+        nav a[href*="lx4c5DVDLGY"]:hover::before {
+            left: 100%;
+        }
+
+        .header-cta {
+            background: linear-gradient(135deg, #0D2840 0%, #1B3B5A 100%);
+            color: white;
+            padding: 0.7rem 1.8rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 15px rgba(13, 40, 64, 0.3), 0 0 10px rgba(13, 40, 64, 0.1);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header-cta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .header-cta:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(13, 40, 64, 0.4), 0 0 20px rgba(13, 40, 64, 0.2);
+        }
+
+        .header-cta:hover::before {
+            left: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: var(--gradient-hero);
+            color: var(--white);
+            padding: 120px 2rem 60px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="1" fill="white" opacity="0.08"/></svg>');
+            background-size: 50px 50px;
+            animation: fadeIn 20s infinite;
+        }
+
+        @keyframes fadeIn {
+            0%, 100% { opacity: 0.05; }
+            50% { opacity: 0.1; }
+        }
+
+        /* 动态背景粒子 */
+        .hero-particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 50%;
+            animation: float 15s infinite ease-in-out;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+        }
+
+        .particle:nth-child(1) { width: 4px; height: 4px; left: 10%; animation-delay: 0s; }
+        .particle:nth-child(2) { width: 6px; height: 6px; left: 20%; animation-delay: 2s; }
+        .particle:nth-child(3) { width: 3px; height: 3px; left: 35%; animation-delay: 4s; }
+        .particle:nth-child(4) { width: 5px; height: 5px; left: 50%; animation-delay: 6s; }
+        .particle:nth-child(5) { width: 4px; height: 4px; left: 65%; animation-delay: 8s; }
+        .particle:nth-child(6) { width: 6px; height: 6px; left: 80%; animation-delay: 10s; }
+        .particle:nth-child(7) { width: 3px; height: 3px; left: 90%; animation-delay: 12s; }
+        .particle:nth-child(8) { width: 5px; height: 5px; left: 5%; animation-delay: 14s; }
+        .particle:nth-child(9) { width: 4px; height: 4px; left: 75%; animation-delay: 16s; }
+        .particle:nth-child(10) { width: 6px; height: 6px; left: 45%; animation-delay: 18s; }
+
+        @keyframes float {
+            0%, 100% { 
+                transform: translateY(100vh) rotate(0deg) scale(1); 
+                opacity: 0;
+            }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { 
+                transform: translateY(-100px) rotate(720deg) scale(1.5); 
+                opacity: 0;
+            }
+        }
+
+        /* 鼠标交互效果 */
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 50% 50%, rgba(74, 144, 226, 0.1) 0%, transparent 60%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+
+        .hero:hover::after {
+            opacity: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(10px);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            animation: slideInDown 1s ease-out;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            letter-spacing: -1px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.15);
+            animation: slideInUp 1s ease-out 0.3s both;
+        }
+
+        .hero .tagline {
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            font-weight: 300;
+            animation: slideInUp 1s ease-out 0.5s both;
+        }
+
+        .hero .description {
+            font-size: 1.2rem;
+            max-width: 900px;
+            margin: 0 auto 3rem;
+            opacity: 0.9;
+            line-height: 1.8;
+            animation: fadeIn 1.5s ease-out 0.7s both;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: slideInUp 1s ease-out 0.9s both;
+        }
+
+        .primary-button {
+            background: var(--white);
+            color: var(--primary-color);
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            animation: pulse 2s infinite;
+        }
+
+        .primary-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+        }
+
+        .secondary-button {
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(10px);
+            color: var(--white);
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .secondary-button:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.5);
+            transform: translateY(-3px);
+        }
+
+        /* 动态文字发光效果 */
+        .hero h1 {
+            background: linear-gradient(135deg, #ffffff 0%, #4A90E2 50%, #ffffff 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shine 3s linear infinite;
+        }
+
+        @keyframes shine {
+            0% { background-position: 0% center; }
+            50% { background-position: 100% center; }
+            100% { background-position: 0% center; }
+        }
+
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        /* 服务卡片悬停效果增强 */
+        .service-card {
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), 
+                        box-shadow 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+                        opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .service-card:hover {
+            transform: translateY(-15px) rotateX(5deg);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+        }
+
+        /* 科技卡片视差效果 */
+        .tech-card {
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+
+        .tech-card:hover {
+            transform: translateZ(30px) rotateY(5deg);
+        }
+
+        /* 图片视差效果 */
+        .parallax-image {
+            transition: transform 0.3s ease-out;
+        }
+
+        /* 按钮悬停时的3D效果 */
+        .primary-button {
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+                        box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+                        background 0.3s ease;
+            transform-style: preserve-3d;
+        }
+
+        .primary-button:hover {
+            transform: translateY(-3px) translateZ(10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+        }
+
+        /* Stats Cards */
+        .stats-section {
+            padding: 3rem 2rem;
+            background: var(--white);
+            position: relative;
+            margin-top: -40px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .stat-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(27, 59, 90, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-primary);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 25px 60px rgba(27, 59, 90, 0.15);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 900;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+            line-height: 1;
+            font-feature-settings: "tnum";
+            font-variant-numeric: tabular-nums;
+        }
+
+        .stat-label {
+            color: #0D2840;
+            font-size: 1rem;
+            font-weight: 600;
+            text-shadow: 0 1px 3px rgba(255, 255, 255, 0.4);
+        }
+
+        /* Services Section */
+        .services-section {
+            padding: 5rem 2rem;
+            background: var(--light-bg);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-label {
+            display: inline-block;
+            background: linear-gradient(135deg, rgba(27, 59, 90, 0.12) 0%, rgba(74, 144, 226, 0.12) 100%);
+            color: #0D2840;
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-shadow: 0 1px 3px rgba(255, 255, 255, 0.4);
+            position: relative;
+            z-index: 1;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            color: #0D2840;
+            text-shadow: 0 2px 10px rgba(255, 255, 255, 0.5), 0 1px 3px rgba(0, 0, 0, 0.1);
+            position: relative;
+            z-index: 1;
+        }
+
+        .section-description {
+            font-size: 1.2rem;
+            color: #1B3B5A;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.8;
+            font-weight: 600;
+            text-shadow: 0 1px 5px rgba(255, 255, 255, 0.4);
+            position: relative;
+            z-index: 1;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background: var(--white);
+            border-radius: 24px;
+            padding: 2.5rem;
+            box-shadow: 0 5px 30px rgba(27, 59, 90, 0.05);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 16px;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: var(--gradient-primary);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 16px;
+            margin-bottom: 1.5rem;
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .service-card:hover img {
+            transform: scale(1.08);
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 60px rgba(27, 59, 90, 0.1);
+        }
+
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, rgba(27, 59, 90, 0.08) 0%, rgba(74, 144, 226, 0.08) 100%);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #0D2840;
+            text-shadow: 0 1px 3px rgba(255, 255, 255, 0.5);
+        }
+
+        .service-description {
+            color: #1B3B5A;
+            font-size: 1rem;
+            line-height: 1.8;
+            font-weight: 500;
+            text-shadow: 0 1px 2px rgba(255, 255, 255, 0.3);
+        }
+
+        /* 确保有背景图片的区块文字清晰可读 */
+        .hero-content,
+        .services-section,
+        .about-section,
+        .tech-section,
+        .partners-section,
+        .contact-section {
+            position: relative;
+        }
+
+        /* 增强标题和文字在背景上的可读性 */
+        .hero-content h1,
+        .hero-content p,
+        .services-section .section-title,
+        .services-section .section-description,
+        .about-section .section-title,
+        .about-section .section-description,
+        .tech-section .section-title,
+        .tech-section .section-description,
+        .partners-section .section-title,
+        .partners-section .section-description,
+        .contact-section .section-title,
+        .contact-section .section-description {
+            text-shadow: 0 2px 8px rgba(255, 255, 255, 0.3);
+            position: relative;
+            z-index: 1;
+        }
+
+        /* 服务卡片标题和描述文字增强对比度 */
+        .service-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #0D2840;
+            text-shadow: 0 1px 3px rgba(255, 255, 255, 0.5);
+        }
+
+        .service-description {
+            color: #1B3B5A;
+            font-size: 1rem;
+            line-height: 1.8;
+            font-weight: 500;
+            text-shadow: 0 1px 2px rgba(255, 255, 255, 0.3);
+        }
+
+        /* Tech Features */
+        .tech-section {
+            padding: 5rem 2rem;
+            background: var(--white);
+        }
+
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 4rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            align-items: center;
+        }
+
+        .tech-content h3 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            color: var(--text-dark);
+        }
+
+        .tech-content p {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .tech-tags {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .tech-tag {
+            background: linear-gradient(135deg, rgba(27, 59, 90, 0.08) 0%, rgba(74, 144, 226, 0.08) 100%);
+            color: var(--primary-color);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .tech-visual {
+            background: linear-gradient(135deg, rgba(27, 59, 90, 0.04) 0%, rgba(74, 144, 226, 0.04) 100%);
+            border-radius: 30px;
+            padding: 3rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 8rem;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .tech-visual:hover {
+            transform: translateY(-5px);
+        }
+
+        .tech-visual::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 30% 30%, rgba(74, 144, 226, 0.1) 0%, transparent 50%);
+        }
+
+        /* SaaS Platform Section */
+        .saas-section {
+            padding: 8rem 2rem;
+            background: linear-gradient(135deg, #0D2840 0%, #1B3B5A 30%, #2E5A7A 70%, #4A90E2 100%);
+            color: var(--white);
+        }
+
+        .saas-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .saas-login-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 30px;
+            padding: 4rem 3rem;
+            text-align: center;
+            max-width: 600px;
+            margin: 3rem auto 0;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .saas-login-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.4);
+        }
+
+        .saas-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+        }
+
+        .saas-title {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            color: var(--white);
+        }
+
+        .saas-description {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 2rem;
+            line-height: 1.7;
+        }
+
+        .saas-features {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .saas-feature {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            padding: 0.6rem 1.3rem;
+            border-radius: 25px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--white);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .saas-feature:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-2px);
+        }
+
+        .saas-login-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+            background: linear-gradient(135deg, #4A90E2 0%, #6BB3F0 100%);
+            color: var(--white);
+            padding: 1rem 2.8rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(74, 144, 226, 0.4);
+            border: none;
+            cursor: pointer;
+        }
+
+        .saas-login-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(74, 144, 226, 0.5);
+        }
+
+        .saas-note {
+            margin-top: 1.5rem;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Login Modal */
+        .login-modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .login-modal-content {
+            background: var(--white);
+            margin: 8% auto;
+            border-radius: 24px;
+            max-width: 450px;
+            width: 90%;
+            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.3);
+            animation: slideDown 0.3s ease;
+            overflow: hidden;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .login-modal-close {
+            color: #999;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            padding: 1rem 1.5rem;
+            transition: color 0.3s ease;
+        }
+
+        .login-modal-close:hover {
+            color: var(--text-dark);
+        }
+
+        .login-modal-header {
+            background: var(--gradient-primary);
+            color: var(--white);
+            padding: 2.5rem 2rem 2rem;
+            text-align: center;
+        }
+
+        .login-modal-title {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            color: var(--white);
+        }
+
+        .login-modal-subtitle {
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        .login-form {
+            padding: 2rem;
+        }
+
+        .login-form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .login-form-label {
+            display: block;
+            margin-bottom: 0.6rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .login-form-input {
+            width: 100%;
+            padding: 0.9rem 1rem;
+            border: 2px solid #E8EEF5;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            box-sizing: border-box;
+        }
+
+        .login-form-input:focus {
+            outline: none;
+            border-color: #4A90E2;
+            box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.1);
+        }
+
+        .login-form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .login-form-checkbox {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--text-light);
+            cursor: pointer;
+        }
+
+        .login-form-checkbox input {
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+        }
+
+        .login-form-forgot {
+            color: #4A90E2;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .login-form-forgot:hover {
+            color: #3A70A8;
+        }
+
+        .login-form-button {
+            width: 100%;
+            background: var(--gradient-primary);
+            color: var(--white);
+            padding: 1rem;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .login-form-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(27, 59, 90, 0.3);
+        }
+
+        .login-form-divider {
+            text-align: center;
+            margin: 1.5rem 0;
+            color: var(--text-light);
+            font-size: 0.9rem;
+            position: relative;
+        }
+
+        .login-form-divider::before,
+        .login-form-divider::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 40%;
+            height: 1px;
+            background: #E8EEF5;
+        }
+
+        .login-form-divider::before {
+            left: 0;
+        }
+
+        .login-form-divider::after {
+            right: 0;
+        }
+
+        .login-form-register {
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        .login-form-register-link {
+            color: #4A90E2;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .login-form-register-link:hover {
+            color: #3A70A8;
+        }
+        .partners-section {
+            padding: 6rem 2rem;
+            background: linear-gradient(135deg, #F0F4F8 0%, #E8EEF5 100%);
+        }
+
+        .partners-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 3rem auto 0;
+        }
+
+        .partner-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 0;
+            text-align: center;
+            font-size: 1.8rem;
+            box-shadow: 0 3px 15px rgba(27, 59, 90, 0.05);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: flex-end;
+            justify-content: flex-start;
+            min-height: 280px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .partner-card:hover {
+            transform: translateY(-8px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(27, 59, 90, 0.15);
+        }
+
+        /* 金融卡片悬停效果 */
+        .finance-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(27, 59, 90, 0.1);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .finance-card:hover {
+            transform: translateY(-10px) scale(1.03);
+            box-shadow: 0 25px 60px rgba(27, 59, 90, 0.15);
+        }
+
+        .finance-card:hover img {
+            transform: scale(1.1);
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: var(--gradient-hero);
+            color: var(--white);
+            padding: 8rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="1" fill="white" opacity="0.05"/></svg>');
+            background-size: 50px 50px;
+        }
+
+        .contact-section .section-title,
+        .contact-section .section-description {
+            color: #0f172a;
+            position: relative;
+            z-index: 1;
+            font-weight: 700;
+        }
+
+        .contact-section .section-description {
+            opacity: 0.9;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 4rem auto 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .contact-item {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .contact-item:hover {
+            background: rgba(255, 255, 255, 0.35);
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .contact-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #2563eb;
+        }
+
+        .contact-label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #1e3a5f;
+            opacity: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-value {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #0f172a;
+            opacity: 1;
+        }
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .contact-value {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        /* Footer */
+        footer {
+            background: #0D2840;
+            color: #8FA6B8;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--white);
+            margin-bottom: 1.5rem;
+            display: inline-block;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: #8FA6B8;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--white);
+        }
+
+        .copyright {
+            font-size: 0.9rem;
+            border-top: 1px solid #1B3B5A;
+            padding-top: 2rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .tech-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .partners-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .contact-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            nav {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .partners-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    
+        /* 主导航样式 */
+        .main-nav {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        /* 按钮组样式 - 简洁清晰 */
+        .header-buttons {
+            display: flex;
+            align-items: center;
+            gap:
+            justify-content: flex-end; 0.8rem;
+        }
+
+        /* 平台按钮基础样式 - 简约设计 */
+        .platform-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.6rem;
+            border-radius: 50px;
+            color: white;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.95rem;
+            white-space: nowrap;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.05));
+            backdrop-filter: blur(15px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1), 0 0 20px rgba(74, 144, 226, 0.1);
+        }
+
+        .platform-btn:hover {
+            transform: translateY(-3px) scale(1.02);
+            border-color: rgba(255, 255, 255, 0.5);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2), 0 0 30px rgba(74, 144, 226, 0.2);
+        }
+
+        .platform-btn svg {
+            width: 16px;
+            height: 16px;
+            flex-shrink: 0;
+            opacity: 0.95;
+            transition: transform 0.3s ease;
+        }
+
+        .platform-btn:hover svg {
+            transform: translateX(3px);
+        }
+
+        /* 粉色按钮 - 牛肉事业活牛产业合伙人平台 */
+        .platform-btn.btn-pink {
+            background: linear-gradient(135deg, #4A90E2 0%, #357ABD 100%);
+        }
+
+        .platform-btn.btn-pink:hover {
+            background: linear-gradient(135deg, #5A9EF2 0%, #458ACD 100%);
+        }
+
+        /* 蓝色按钮 - 智慧农牧SaaS平台 */
+        .platform-btn.btn-blue {
+            background: linear-gradient(135deg, #4A90E2 0%, #357ABD 50%, #2E5C8A 100%);
+            border-color: rgba(74, 144, 226, 0.4);
+        }
+
+        .platform-btn.btn-blue:hover {
+            background: linear-gradient(135deg, #5AA0F2 0%, #458ACD 50%, #386C9A 100%);
+            border-color: rgba(74, 144, 226, 0.6);
+            box-shadow: 0 8px 25px rgba(74, 144, 226, 0.4), 0 0 35px rgba(74, 144, 226, 0.3);
+        }
+
+        /* 紫色按钮 - 活牛产业合伙人平台 */
+        .platform-btn.btn-purple {
+            background: linear-gradient(135deg, #6B5CE2 0%, #5547BD 50%, #4A32A0 100%);
+            border-color: rgba(107, 92, 226, 0.4);
+        }
+
+        .platform-btn.btn-purple:hover {
+            background: linear-gradient(135deg, #7B6CF2 0%, #6557CD 50%, #5A42B0 100%);
+            border-color: rgba(107, 92, 226, 0.6);
+            box-shadow: 0 8px 25px rgba(107, 92, 226, 0.4), 0 0 35px rgba(107, 92, 226, 0.3);
+        }
+
+        /* 响应式设计 - 保持横向排列 */
+        @media (max-width: 1200px) {
+            .header-buttons {
+                gap:
+            justify-content: flex-end; 0.6rem;
+            }
+            
+            .platform-btn {
+                padding: 0.6rem 1.1rem;
+                font-size: 0.85rem;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .header-container {
+                flex-wrap: wrap;
+                padding: 1rem 1.5rem;
+            }
+            
+            .main-nav {
+                flex-wrap: wrap;
+                gap: 1.5rem;
+            }
+            
+            .header-buttons {
+                gap:
+            justify-content: flex-end; 0.5rem;
+            }
+            
+            .platform-btn {
+                padding: 0.55rem 1rem;
+                font-size: 0.82rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 0.8rem 1rem;
+            }
+            
+            .main-nav {
+                width: 100%;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            
+            .header-buttons {
+                width: 100%;
+                justify-content: flex-end;
+                gap: 0.4rem;
+            }
+            
+            .platform-btn {
+                padding: 0.5rem 0.9rem;
+                font-size: 0.78rem;
+                gap: 0.3rem;
+            }
+            
+            .platform-btn svg {
+                width: 11px;
+                height: 11px;
+            }
+        }
+
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <img src="https://www.coze.cn/s/CgSZLd_L5ak/?width_height=4293x2398" alt="嘉为联合Logo" class="logo-img">
+                <span style="margin-left: 40.5px; font-size: 1.3312rem; font-weight: 800; font-family: 'KaiTi', '楷体', serif; background: var(--gradient-primary); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">让科技赋能牛产业</span>
+            </div>
+            <nav class="main-nav">
+                <a href="#home">首页</a>
+                <a href="#services">核心服务</a>
+                <a href="#technology">科技创新</a>
+                <a href="#partners">战略伙伴</a>
+                <a href="#contact">联系我们</a>
+            </nav>
+            <div class="header-buttons">
+                <a href="https://www.coze.cn/s/rCvJIikypMQ/" target="_blank" class="platform-btn btn-blue">
+                    智慧农牧SaaS平台
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                        <polyline points="15 3 21 3 21 9"></polyline>
+                        <line x1="10" y1="14" x2="21" y2="3"></line>
+                    </svg>
+                </a>
+                <a href="https://www.coze.cn/s/bhr7Tt6SHOI/" target="_blank" class="platform-btn btn-purple">
+                    合伙人平台
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                        <polyline points="15 3 21 3 21 9"></polyline>
+                        <line x1="10" y1="14" x2="21" y2="3"></line>
+                    </svg>
+                </a>
+            </div>
+            
+        </div>
+    </header>
+
+    <section class="hero" id="home" style="background: linear-gradient(rgba(13, 40, 64, 0.748), rgba(27, 59, 90, 0.748)), url('https://s.coze.cn/image/k6tfyiT4PrA/'); background-size: cover; background-position: center; background-attachment: fixed;">
+        <!-- 动态背景粒子 -->
+        <div class="hero-particles">
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+        </div>
+        
+        <div class="hero-content">
+            <div class="hero-badge">🌱 引领中国肉牛产业数字化转型</div>
+            <h1>千牛共创 · 百城联动</h1>
+            <p class="tagline">打造中国肉牛产业高质量发展标杆平台</p>
+            <p class="description">
+                通过数字化技术重构肉牛产业全链条，构建资源共聚、能力共建、风险共担、价值共享的产业新生态，助力产业升级与可持续发展
+            </p>
+            <div class="hero-buttons">
+                <a href="https://www.coze.cn/s/rCvJIikypMQ/" target="_blank" class="primary-button">
+                    <span>🚀</span> 立即开始合作
+                </a>
+                <a href="#" onclick="document.getElementById('floatingConsultBtn').click(); return false;" class="secondary-button">
+                    <span>📖</span> 了解更多服务
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <div class="stats-section">
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number">500+</div>
+                <div class="stat-label">事业合伙人</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">2.5亿</div>
+                <div class="stat-label">发展资金（RMB）</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">5亿+</div>
+                <div class="stat-label">供应链金融额度</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">10万+</div>
+                <div class="stat-label">年供港需求（头）</div>
+            </div>
+        </div>
+    </div>
+
+    <section class="services-section" id="services" style="background: linear-gradient(rgba(248, 249, 251, 0.8096), rgba(248, 249, 251, 0.8096)), url('https://s.coze.cn/image/1hse5HTx7R8/'); background-size: cover; background-position: center; background-attachment: fixed;">
+        <div class="section-header">
+            <div class="section-label">核心服务体系</div>
+            <h2 class="section-title">全方位赋能肉牛产业</h2>
+            <p class="section-description">
+                打造专业化服务矩阵，从种源到餐桌，全链条满足肉牛产业发展需求，推动产业标准化、规模化、数字化升级
+            </p>
+        </div>
+
+        <div class="services-grid">
+            <div class="service-card">
+                <img src="https://s.coze.cn/image/quGoK0WY1C0/" alt="优质种源供应" loading="lazy">
+                <h3 class="service-title">优质种源供应</h3>
+                <p class="service-description">
+                    内蒙古万头级种源基地，提供优质架子牛、育肥牛，确保品种纯正、健康优质，从源头保障产业链品质
+                </p>
+            </div>
+
+            <div class="service-card">
+                <img src="https://s.coze.cn/image/r5x-iPqiewM/" alt="标准化育肥管理" loading="lazy">
+                <h3 class="service-title">标准化育肥管理</h3>
+                <p class="service-description">
+                    标准化养殖操作手册，科学饲料配比，环境智能控制，健康日常监测，打造精细化养殖管理体系
+                </p>
+            </div>
+
+            <div class="service-card">
+                <img src="https://s.coze.cn/image/6KTVHjLYfFA/" alt="专业物流运输" loading="lazy">
+                <h3 class="service-title">专业物流运输</h3>
+                <p class="service-description">
+                    专业运输车辆，全国调度网络，运输过程实时监控，应急保障机制完善，确保牛只安全抵达
+                </p>
+            </div>
+
+            <div class="service-card">
+                <img src="https://s.coze.cn/image/nNI8LhV6xH4/" alt="供应链金融服务" loading="lazy">
+                <h3 class="service-title">供应链金融服务</h3>
+                <p class="service-description">
+                    采购垫资支持，活牛抵押贷款，风险准备金池，灵活还款方案，解决产业资金周转难题
+                </p>
+            </div>
+
+            <div class="service-card">
+                <img src="https://s.coze.cn/image/MYd7o6llzm0/" alt="疫病防控体系" loading="lazy">
+                <h3 class="service-title">疫病防控体系</h3>
+                <p class="service-description">
+                    定期健康检查，疫苗接种计划，隔离观察机制，应急处理预案，全方位保障牛只健康安全
+                </p>
+            </div>
+
+            <div class="service-card">
+                <img src="https://s.coze.cn/image/g6nJ7lLP9uQ/" alt="数据管理平台" loading="lazy">
+                <h3 class="service-title">数据管理平台</h3>
+                <p class="service-description">
+                    电子档案管理，生长数据追踪，饲喂记录分析，出栏预测模型，实现产业数据化、智能化管理
+                </p>
+            </div>
+        </div>
+    </section>
+
+
+
+
+    <!-- 关于我们 -->
+    <section class="about-section" style="padding: 6rem 2rem; background: linear-gradient(rgba(255, 255, 255, 0.8096), rgba(255, 255, 255, 0.8096)), url('https://s.coze.cn/image/rtXJ2ug090E/'); background-size: cover; background-position: center; background-attachment: fixed;">
+        <div style="max-width: 1000px; margin: 0 auto; text-align: center;">
+            <div class="section-label">关于我们</div>
+            <h2 class="section-title">嘉为联合</h2>
+            <p class="section-description" style="font-size: 1.2rem; line-height: 1.8; margin: 2rem auto;">
+                贵州嘉为联合供应链管理有限公司，专注肉牛全产业链运营，
+                打造数字化产业平台，引领行业标准化发展
+            </p>
+            
+            <div class="stats-grid" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; margin: 3rem 0;">
+                <div style="text-align: center;">
+                    <div style="font-size: 2.5rem; font-weight: 800; color: #4A90E2;">6+</div>
+                    <div style="color: #5D6D7E; font-size: 0.95rem; margin-top: 0.5rem;">产业基地</div>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 2.5rem; font-weight: 800; color: #4A90E2;">10000+</div>
+                    <div style="color: #5D6D7E; font-size: 0.95rem; margin-top: 0.5rem;">存栏牛只</div>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 2.5rem; font-weight: 800; color: #4A90E2;">全国</div>
+                    <div style="color: #5D6D7E; font-size: 0.95rem; margin-top: 0.5rem;">覆盖区域</div>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 2.5rem; font-weight: 800; color: #4A90E2;">SaaS</div>
+                    <div style="color: #5D6D7E; font-size: 0.95rem; margin-top: 0.5rem;">数字平台</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+
+    <!-- "牛链通"SaaS平台模块 -->
+    <section class="tech-section" id="technology" style="background: linear-gradient(rgba(248, 249, 251, 0.8096), rgba(248, 249, 251, 0.8096)), url('https://s.coze.cn/image/3HxCjj1ufS8/'); background-size: cover; background-position: center; background-attachment: fixed; padding: 6rem 2rem;">
+        <div class="tech-grid">
+            <div class="tech-visual" style="padding: 0;">
+                <img src="https://s.coze.cn/image/3HxCjj1ufS8/" alt="农链物流监控" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; border-radius: 30px; box-shadow: 0 20px 60px rgba(0,0,0,0.15);">
+            </div>
+            <div class="tech-content">
+                <div class="section-label">科技创新</div>
+                <h3>全产业链数字化平台</h3>
+                <p style="margin-bottom: 1.5rem; font-size: 1.1rem; line-height: 1.8;">
+                    打造肉牛产业数字化生态，构建从牧场到餐桌的全程可追溯体系，实现数据驱动决策、智能化管理、高效协同运作
+                </p>
+                
+                <!-- 数据展示区域 -->
+                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; margin-bottom: 2rem;">
+                    <div style="background: white; padding: 1.5rem; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.08);">
+                        <div style="font-size: 2rem; font-weight: 800; color: #4A90E2;">5000+</div>
+                        <div style="color: #666; font-size: 0.9rem; margin-top: 0.5rem;">合作牧场数量</div>
+                    </div>
+                    <div style="background: white; padding: 1.5rem; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.08);">
+                        <div style="font-size: 2rem; font-weight: 800; color: #4A90E2;">100万+</div>
+                        <div style="color: #666; font-size: 0.9rem; margin-top: 0.5rem;">数字化牛只档案</div>
+                    </div>
+                    <div style="background: white; padding: 1.5rem; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.08);">
+                        <div style="font-size: 2rem; font-weight: 800; color: #4A90E2;">24/7</div>
+                        <div style="color: #666; font-size: 0.9rem; margin-top: 0.5rem;">智能监控保障</div>
+                    </div>
+                    <div style="background: white; padding: 1.5rem; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.08);">
+                        <div style="font-size: 2rem; font-weight: 800; color: #4A90E2;">98%</div>
+                        <div style="color: #666; font-size: 0.9rem; margin-top: 0.5rem;">用户满意度</div>
+                    </div>
+                </div>
+
+                <div class="section-label" style="margin-top: 2rem;">核心功能模块</div>
+                <h3 style="margin-bottom: 1.5rem;">"牛链通"SaaS平台</h3>
+                <p style="margin-bottom: 1rem;">
+                    线上挂牌交易、竞价撮合、物流调度、资金结算全流程数字化管理，构建透明高效的肉牛产业交易平台
+                </p>
+                <p style="margin-bottom: 2rem;">
+                    打通产业链上下游信息壁垒，实现交易透明化、流程标准化、服务专业化，提升整体产业效率
+                </p>
+                <div class="tech-tags">
+                    <div class="tech-tag">💳 在线交易</div>
+                    <div class="tech-tag">🚚 物流调度</div>
+                    <div class="tech-tag">💰 资金结算</div>
+                    <div class="tech-tag">🔒 安全保障</div>
+                </div>
+                <div style="margin-top: 2rem; display: flex; gap: 1rem; flex-wrap: wrap;">
+                    <a href="https://www.coze.cn/s/VmE7YHwbj2w/" target="_blank" style="background: linear-gradient(135deg, #4A90E2 0%, #6BB3F0 100%); color: white; padding: 1rem 2.5rem; border-radius: 50px; font-weight: 700; font-size: 1.1rem; box-shadow: 0 8px 25px rgba(74, 144, 226, 0.4); display: inline-block; transition: transform 0.3s, box-shadow 0.3s; text-decoration: none;">
+                        🚀 使用智能路线生成系统
+                    </a>
+                    <a href="https://www.coze.cn/s/rCvJIikypMQ/" target="_blank" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 1rem 2.5rem; border-radius: 50px; font-weight: 700; font-size: 1.1rem; box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4); display: inline-block; transition: transform 0.3s, box-shadow 0.3s; text-decoration: none;">
+                        📱 访问智牧云平台
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 金融产品展示模块 -->
+    <section class="tech-section" style="background: linear-gradient(rgba(102, 126, 234, 0.8096), rgba(118, 75, 162, 0.8096)), url('https://s.coze.cn/image/J0CozKCqUOA/'); background-size: cover; background-position: center; background-attachment: fixed;">
+        <div class="tech-grid">
+            <div class="tech-content">
+                <div class="section-label" style="background: rgba(255, 255, 255, 0.2); color: white;">金融产品展示</div>
+                <h3 style="color: white; margin-bottom: 2rem;">💳 产业金融解决方案</h3>
+                <div class="products-list" style="display: flex; flex-direction: column; gap: 1.5rem;">
+                    <div class="product-item" style="background: rgba(255, 255, 255, 0.15); padding: 1.5rem; border-radius: 15px; backdrop-filter: blur(10px);">
+                        <h4 style="color: white; margin-bottom: 0.8rem; font-size: 1.2rem;">🐄 活体抵押贷</h4>
+                        <p style="color: rgba(255, 255, 255, 0.9); font-size: 0.95rem;">以牛只为抵押物，最高可贷70%评估价值，灵活还款周期</p>
+                    </div>
+                    <div class="product-item" style="background: rgba(255, 255, 255, 0.15); padding: 1.5rem; border-radius: 15px; backdrop-filter: blur(10px);">
+                        <h4 style="color: white; margin-bottom: 0.8rem; font-size: 1.2rem;">🌾 饲料贷</h4>
+                        <p style="color: rgba(255, 255, 255, 0.9); font-size: 0.95rem;">饲料采购专项贷款，快速审批，利率优惠</p>
+                    </div>
+                    <div class="product-item" style="background: rgba(255, 255, 255, 0.15); padding: 1.5rem; border-radius: 15px; backdrop-filter: blur(10px);">
+                        <h4 style="color: white; margin-bottom: 0.8rem; font-size: 1.2rem;">🏗️ 设施贷</h4>
+                        <p style="color: rgba(255, 255, 255, 0.9); font-size: 0.95rem;">牧场建设与设施升级，中长期低息贷款支持</p>
+                    </div>
+                    <div class="product-item" style="background: rgba(255, 255, 255, 0.15); padding: 1.5rem; border-radius: 15px; backdrop-filter: blur(10px);">
+                        <h4 style="color: white; margin-bottom: 0.8rem; font-size: 1.2rem;">🛡️ 保险贷</h4>
+                        <p style="color: rgba(255, 255, 255, 0.9); font-size: 0.95rem;">保险+贷款组合方案，风险保障与融资双保障</p>
+                    </div>
+                </div>
+            </div>
+            <div class="tech-visual" style="padding: 0;">
+                <img src="https://s.coze.cn/image/MYd7o6llzm0/" alt="牛健康监测屏" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; border-radius: 30px;">
+            </div>
+        </div>
+    </section>
+
+        <!-- 智牧云数据概览模块 -->
+    <section class="tech-section" style="background: linear-gradient(135deg, #0A1628 0%, #132540 30%, #1B3B5A 60%, #2E5A7A 100%); position: relative; overflow: hidden;">
+        <!-- 动态背景网格 -->
+        <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: url('data:image/svg+xml,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\"><circle cx=\"50\" cy=\"50\" r=\"1\" fill=\"rgba(74, 144, 226, 0.08)\"/></svg>'); background-size: 60px 60px; opacity: 0.6;"></div>
+        <!-- 渐变光晕 - 双向旋转 -->
+        <div style="position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle at 30% 30%, rgba(74, 144, 226, 0.18) 0%, transparent 50%); animation: rotate 20s linear infinite;"></div>
+        <div style="position: absolute; top: -50%; right: -50%; width: 200%; height: 200%; background: radial-gradient(circle at 70% 70%, rgba(107, 179, 240, 0.12) 0%, transparent 50%); animation: rotate 25s linear infinite reverse;"></div>
+
+        <style>
+            @keyframes rotate {
+                from { transform: rotate(0deg); }
+                to { transform: rotate(360deg); }
+            }
+        
+        /* 主导航样式 */
+        .main-nav {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        /* 按钮组样式 - 简洁清晰 */
+        .header-buttons {
+            display: flex;
+            align-items: center;
+            gap:
+            justify-content: flex-end; 0.8rem;
+        }
+
+        /* 平台按钮基础样式 - 简约设计 */
+        .platform-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.6rem;
+            border-radius: 50px;
+            color: white;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.95rem;
+            white-space: nowrap;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.05));
+            backdrop-filter: blur(15px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1), 0 0 20px rgba(74, 144, 226, 0.1);
+        }
+
+        .platform-btn:hover {
+            transform: translateY(-3px) scale(1.02);
+            border-color: rgba(255, 255, 255, 0.5);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2), 0 0 30px rgba(74, 144, 226, 0.2);
+        }
+
+        .platform-btn svg {
+            width: 16px;
+            height: 16px;
+            flex-shrink: 0;
+            opacity: 0.95;
+            transition: transform 0.3s ease;
+        }
+
+        .platform-btn:hover svg {
+            transform: translateX(3px);
+        }
+
+        /* 粉色按钮 - 牛肉事业活牛产业合伙人平台 */
+        .platform-btn.btn-pink {
+            background: linear-gradient(135deg, #4A90E2 0%, #357ABD 100%);
+        }
+
+        .platform-btn.btn-pink:hover {
+            background: linear-gradient(135deg, #5A9EF2 0%, #458ACD 100%);
+        }
+
+        /* 蓝色按钮 - 智慧农牧SaaS平台 */
+        .platform-btn.btn-blue {
+            background: linear-gradient(135deg, #4A90E2 0%, #357ABD 50%, #2E5C8A 100%);
+            border-color: rgba(74, 144, 226, 0.4);
+        }
+
+        .platform-btn.btn-blue:hover {
+            background: linear-gradient(135deg, #5AA0F2 0%, #458ACD 50%, #386C9A 100%);
+            border-color: rgba(74, 144, 226, 0.6);
+            box-shadow: 0 8px 25px rgba(74, 144, 226, 0.4), 0 0 35px rgba(74, 144, 226, 0.3);
+        }
+
+        /* 紫色按钮 - 活牛产业合伙人平台 */
+        .platform-btn.btn-purple {
+            background: linear-gradient(135deg, #6B5CE2 0%, #5547BD 50%, #4A32A0 100%);
+            border-color: rgba(107, 92, 226, 0.4);
+        }
+
+        .platform-btn.btn-purple:hover {
+            background: linear-gradient(135deg, #7B6CF2 0%, #6557CD 50%, #5A42B0 100%);
+            border-color: rgba(107, 92, 226, 0.6);
+            box-shadow: 0 8px 25px rgba(107, 92, 226, 0.4), 0 0 35px rgba(107, 92, 226, 0.3);
+        }
+
+        /* 响应式设计 - 保持横向排列 */
+        @media (max-width: 1200px) {
+            .header-buttons {
+                gap:
+            justify-content: flex-end; 0.6rem;
+            }
+            
+            .platform-btn {
+                padding: 0.6rem 1.1rem;
+                font-size: 0.85rem;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .header-container {
+                flex-wrap: wrap;
+                padding: 1rem 1.5rem;
+            }
+            
+            .main-nav {
+                flex-wrap: wrap;
+                gap: 1.5rem;
+            }
+            
+            .header-buttons {
+                gap:
+            justify-content: flex-end; 0.5rem;
+            }
+            
+            .platform-btn {
+                padding: 0.55rem 1rem;
+                font-size: 0.82rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 0.8rem 1rem;
+            }
+            
+            .main-nav {
+                width: 100%;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            
+            .header-buttons {
+                width: 100%;
+                justify-content: flex-end;
+                gap: 0.4rem;
+            }
+            
+            .platform-btn {
+                padding: 0.5rem 0.9rem;
+                font-size: 0.78rem;
+                gap: 0.3rem;
+            }
+            
+            .platform-btn svg {
+                width: 11px;
+                height: 11px;
+            }
+        }
+
+    </style>
+
+        <div style="position: relative; z-index: 1; padding: 5rem 2rem;">
+            <div class="section-header" style="text-align: center; margin-bottom: 4rem;">
+                <div class="section-label" style="background: linear-gradient(135deg, rgba(74, 144, 226, 0.3) 0%, rgba(107, 179, 240, 0.3) 100%); color: #6BB3F0; border: 2px solid rgba(74, 144, 226, 0.5); padding: 0.7rem 2.5rem; border-radius: 50px; font-size: 0.95rem; font-weight: 700; letter-spacing: 1.5px; margin-bottom: 1.8rem; text-shadow: 0 0 25px rgba(74, 144, 226, 0.4); backdrop-filter: blur(15px); box-shadow: 0 4px 20px rgba(74, 144, 226, 0.2);">智慧牧业SaaS平台</div>
+                <h2 class="section-title" style="color: #ffffff; text-shadow: 0 6px 40px rgba(74, 144, 226, 0.7); font-size: 3.8rem; margin-bottom: 1.2rem; letter-spacing: 2px; font-weight: 800;">智牧云 Smart Livestock</h2>
+                <p class="section-description" style="color: rgba(255, 255, 255, 0.98); font-size: 1.5rem; font-weight: 600; letter-spacing: 1.2px; text-shadow: 0 3px 15px rgba(0, 0, 0, 0.4);">实时监测 · 智能预警 · 精准决策 · 数据驱动</p>
+            </div>
+
+            <!-- 数据统计卡片 - 采用现代深色科技风格 -->
+            <div class="stats-grid" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.8rem; max-width: 1400px; margin: 0 auto 3.5rem;">
+
+                <!-- 卡片1：监管总牛只数 - 科技蓝 -->
+                <div class="stat-card" style="background: linear-gradient(145deg, rgba(74, 144, 226, 0.18) 0%, rgba(107, 179, 240, 0.12) 100%); backdrop-filter: blur(25px); border: 1.5px solid rgba(74, 144, 226, 0.4); padding: 2.3rem 1.8rem; border-radius: 28px; text-align: center; box-shadow: 0 20px 50px rgba(74, 144, 226, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.15); position: relative; overflow: hidden; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);">
+                    <div style="position: absolute; top: 0; left: 0; right: 0; height: 5px; background: linear-gradient(90deg, #4A90E2, #6BB3F0);"></div>
+                    <div class="stat-icon" style="font-size: 3.2rem; margin-bottom: 1.2rem; filter: drop-shadow(0 6px 15px rgba(74, 144, 226, 0.5);">🐄</div>
+                    <div class="stat-value" style="font-size: 3.5rem; font-weight: 900; background: linear-gradient(135deg, #4A90E2, #6BB3F0); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 0.6rem; text-shadow: none;">5,238</div>
+                    <div class="stat-label" style="font-size: 1.1rem; color: rgba(255, 255, 255, 0.9); font-weight: 700; margin-bottom: 0.6rem; letter-spacing: 0.5px;">监管总牛只数</div>
+                    <div class="stat-trend" style="margin-top: 1.2rem; padding: 0.5rem 1.2rem; background: rgba(74, 144, 226, 0.18); border-radius: 25px; display: inline-block; font-size: 0.9rem; color: rgba(255, 255, 255, 0.95); font-weight: 700; box-shadow: 0 4px 15px rgba(74, 144, 226, 0.2);">
+                        <span style="color: #4ade80;">↑ 12.3%</span> 较上月
+                    </div>
+                </div>
+
+                <!-- 卡片2：平均健康度 - 科技绿 -->
+                <div class="stat-card" style="background: linear-gradient(145deg, rgba(67, 233, 123, 0.15) 0%, rgba(56, 249, 215, 0.1) 100%); backdrop-filter: blur(25px); border: 1.5px solid rgba(67, 233, 123, 0.35); padding: 2.3rem 1.8rem; border-radius: 28px; text-align: center; box-shadow: 0 20px 50px rgba(67, 233, 123, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.15); position: relative; overflow: hidden; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);">
+                    <div style="position: absolute; top: 0; left: 0; right: 0; height: 5px; background: linear-gradient(90deg, #43e97b, #38f9d7);"></div>
+                    <div class="stat-icon" style="font-size: 3.2rem; margin-bottom: 1.2rem; filter: drop-shadow(0 6px 15px rgba(67, 233, 123, 0.5);">❤️</div>
+                    <div class="stat-value" style="font-size: 3.5rem; font-weight: 900; background: linear-gradient(135deg, #43e97b, #38f9d7); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 0.6rem; text-shadow: none;">87.6%</div>
+                    <div class="stat-label" style="font-size: 1.1rem; color: rgba(255, 255, 255, 0.9); font-weight: 700; margin-bottom: 0.6rem; letter-spacing: 0.5px;">平均健康度</div>
+                    <div class="stat-trend" style="margin-top: 1.2rem; padding: 0.5rem 1.2rem; background: rgba(67, 233, 123, 0.15); border-radius: 25px; display: inline-block; font-size: 0.9rem; color: rgba(255, 255, 255, 0.95); font-weight: 700; box-shadow: 0 4px 15px rgba(67, 233, 123, 0.2);">
+                        <span style="color: #4ade80;">↑ 3.2%</span> 较上周
+                    </div>
+                </div>
+
+                <!-- 卡片3：风险预警 - 科技橙 -->
+                <div class="stat-card" style="background: linear-gradient(145deg, rgba(250, 112, 154, 0.15) 0%, rgba(254, 225, 64, 0.1) 100%); backdrop-filter: blur(25px); border: 1.5px solid rgba(250, 112, 154, 0.35); padding: 2.3rem 1.8rem; border-radius: 28px; text-align: center; box-shadow: 0 20px 50px rgba(250, 112, 154, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.15); position: relative; overflow: hidden; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);">
+                    <div style="position: absolute; top: 0; left: 0; right: 0; height: 5px; background: linear-gradient(90deg, #fa709a, #fee140);"></div>
+                    <div class="stat-icon" style="font-size: 3.2rem; margin-bottom: 1.2rem; filter: drop-shadow(0 6px 15px rgba(250, 112, 154, 0.5);">⚠️</div>
+                    <div class="stat-value" style="font-size: 3.5rem; font-weight: 900; background: linear-gradient(135deg, #fa709a, #fee140); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 0.6rem; text-shadow: none;">156</div>
+                    <div class="stat-label" style="font-size: 1.1rem; color: rgba(255, 255, 255, 0.9); font-weight: 700; margin-bottom: 0.6rem; letter-spacing: 0.5px;">风险预警</div>
+                    <div class="stat-trend" style="margin-top: 1.2rem; padding: 0.5rem 1.2rem; background: rgba(250, 112, 154, 0.15); border-radius: 25px; display: inline-block; font-size: 0.9rem; color: rgba(255, 255, 255, 0.95); font-weight: 700; box-shadow: 0 4px 15px rgba(250, 112, 154, 0.2);">
+                        <span style="color: #4ade80;">↓ 8.7%</span> 较昨日
+                    </div>
+                </div>
+
+                <!-- 卡片4：授信总额 - 科技紫 -->
+                <div class="stat-card" style="background: linear-gradient(145deg, rgba(102, 126, 234, 0.15) 0%, rgba(118, 75, 162, 0.1) 100%); backdrop-filter: blur(25px); border: 1.5px solid rgba(102, 126, 234, 0.35); padding: 2.3rem 1.8rem; border-radius: 28px; text-align: center; box-shadow: 0 20px 50px rgba(102, 126, 234, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.15); position: relative; overflow: hidden; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);">
+                    <div style="position: absolute; top: 0; left: 0; right: 0; height: 5px; background: linear-gradient(90deg, #667eea, #764ba2);"></div>
+                    <div class="stat-icon" style="font-size: 3.2rem; margin-bottom: 1.2rem; filter: drop-shadow(0 6px 15px rgba(102, 126, 234, 0.5);">💰</div>
+                    <div class="stat-value" style="font-size: 3.5rem; font-weight: 900; background: linear-gradient(135deg, #667eea, #764ba2); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 0.6rem; text-shadow: none;">¥1.89亿</div>
+                    <div class="stat-label" style="font-size: 1.1rem; color: rgba(255, 255, 255, 0.9); font-weight: 700; margin-bottom: 0.6rem; letter-spacing: 0.5px;">授信总额</div>
+                    <div class="stat-trend" style="margin-top: 1.2rem; padding: 0.5rem 1.2rem; background: rgba(102, 126, 234, 0.15); border-radius: 25px; display: inline-block; font-size: 0.9rem; color: rgba(255, 255, 255, 0.95); font-weight: 700; box-shadow: 0 4px 15px rgba(102, 126, 234, 0.2);">
+                        <span style="color: #4ade80;">↑ 23.5%</span> 本季度
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- 悬停效果样式 -->
+            <style>
+                .stat-card:hover {
+                    transform: translateY(-15px) scale(1.03);
+                    box-shadow: 0 30px 70px rgba(74, 144, 226, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+                }
+                .stat-card:nth-child(2):hover {
+                    box-shadow: 0 30px 70px rgba(67, 233, 123, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+                }
+                .stat-card:nth-child(3):hover {
+                    box-shadow: 0 30px 70px rgba(250, 112, 154, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+                }
+                .stat-card:nth-child(4):hover {
+                    box-shadow: 0 30px 70px rgba(102, 126, 234, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+                }
+            
+        /* 主导航样式 */
+        .main-nav {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        /* 按钮组样式 - 简洁清晰 */
+        .header-buttons {
+            display: flex;
+            align-items: center;
+            gap:
+            justify-content: flex-end; 0.8rem;
+        }
+
+        /* 平台按钮基础样式 - 简约设计 */
+        .platform-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.6rem;
+            border-radius: 50px;
+            color: white;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.95rem;
+            white-space: nowrap;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.05));
+            backdrop-filter: blur(15px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1), 0 0 20px rgba(74, 144, 226, 0.1);
+        }
+
+        .platform-btn:hover {
+            transform: translateY(-3px) scale(1.02);
+            border-color: rgba(255, 255, 255, 0.5);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2), 0 0 30px rgba(74, 144, 226, 0.2);
+        }
+
+        .platform-btn svg {
+            width: 16px;
+            height: 16px;
+            flex-shrink: 0;
+            opacity: 0.95;
+            transition: transform 0.3s ease;
+        }
+
+        .platform-btn:hover svg {
+            transform: translateX(3px);
+        }
+
+        /* 粉色按钮 - 牛肉事业活牛产业合伙人平台 */
+        .platform-btn.btn-pink {
+            background: linear-gradient(135deg, #4A90E2 0%, #357ABD 100%);
+        }
+
+        .platform-btn.btn-pink:hover {
+            background: linear-gradient(135deg, #5A9EF2 0%, #458ACD 100%);
+        }
+
+        /* 蓝色按钮 - 智慧农牧SaaS平台 */
+        .platform-btn.btn-blue {
+            background: linear-gradient(135deg, #4A90E2 0%, #357ABD 50%, #2E5C8A 100%);
+            border-color: rgba(74, 144, 226, 0.4);
+        }
+
+        .platform-btn.btn-blue:hover {
+            background: linear-gradient(135deg, #5AA0F2 0%, #458ACD 50%, #386C9A 100%);
+            border-color: rgba(74, 144, 226, 0.6);
+            box-shadow: 0 8px 25px rgba(74, 144, 226, 0.4), 0 0 35px rgba(74, 144, 226, 0.3);
+        }
+
+        /* 紫色按钮 - 活牛产业合伙人平台 */
+        .platform-btn.btn-purple {
+            background: linear-gradient(135deg, #6B5CE2 0%, #5547BD 50%, #4A32A0 100%);
+            border-color: rgba(107, 92, 226, 0.4);
+        }
+
+        .platform-btn.btn-purple:hover {
+            background: linear-gradient(135deg, #7B6CF2 0%, #6557CD 50%, #5A42B0 100%);
+            border-color: rgba(107, 92, 226, 0.6);
+            box-shadow: 0 8px 25px rgba(107, 92, 226, 0.4), 0 0 35px rgba(107, 92, 226, 0.3);
+        }
+
+        /* 响应式设计 - 保持横向排列 */
+        @media (max-width: 1200px) {
+            .header-buttons {
+                gap:
+            justify-content: flex-end; 0.6rem;
+            }
+            
+            .platform-btn {
+                padding: 0.6rem 1.1rem;
+                font-size: 0.85rem;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .header-container {
+                flex-wrap: wrap;
+                padding: 1rem 1.5rem;
+            }
+            
+            .main-nav {
+                flex-wrap: wrap;
+                gap: 1.5rem;
+            }
+            
+            .header-buttons {
+                gap:
+            justify-content: flex-end; 0.5rem;
+            }
+            
+            .platform-btn {
+                padding: 0.55rem 1rem;
+                font-size: 0.82rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 0.8rem 1rem;
+            }
+            
+            .main-nav {
+                width: 100%;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            
+            .header-buttons {
+                width: 100%;
+                justify-content: flex-end;
+                gap: 0.4rem;
+            }
+            
+            .platform-btn {
+                padding: 0.5rem 0.9rem;
+                font-size: 0.78rem;
+                gap: 0.3rem;
+            }
+            
+            .platform-btn svg {
+                width: 11px;
+                height: 11px;
+            }
+        }
+
+    </style>
+
+            <!-- 平台功能亮点 -->
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.8rem; max-width: 1400px; margin: 3.5rem auto 0;">
+                <div style="text-align: center; padding: 2rem 1.5rem; background: rgba(255, 255, 255, 0.07); border-radius: 20px; backdrop-filter: blur(15px); border: 1.5px solid rgba(255, 255, 255, 0.12); transition: all 0.3s ease; box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);">
+                    <div style="font-size: 2.8rem; margin-bottom: 1rem; filter: drop-shadow(0 4px 10px rgba(255, 255, 255, 0.3));">📊</div>
+                    <div style="color: #ffffff; font-weight: 700; font-size: 1.2rem; margin-bottom: 0.4rem; letter-spacing: 0.5px;">数据可视化</div>
+                    <div style="color: rgba(255, 255, 255, 0.75); font-size: 0.95rem; font-weight: 500;">实时监控大屏</div>
+                </div>
+                <div style="text-align: center; padding: 2rem 1.5rem; background: rgba(255, 255, 255, 0.07); border-radius: 20px; backdrop-filter: blur(15px); border: 1.5px solid rgba(255, 255, 255, 0.12); transition: all 0.3s ease; box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);">
+                    <div style="font-size: 2.8rem; margin-bottom: 1rem; filter: drop-shadow(0 4px 10px rgba(255, 255, 255, 0.3));">🔔</div>
+                    <div style="color: #ffffff; font-weight: 700; font-size: 1.2rem; margin-bottom: 0.4rem; letter-spacing: 0.5px;">智能预警</div>
+                    <div style="color: rgba(255, 255, 255, 0.75); font-size: 0.95rem; font-weight: 500;">AI风险识别</div>
+                </div>
+                <div style="text-align: center; padding: 2rem 1.5rem; background: rgba(255, 255, 255, 0.07); border-radius: 20px; backdrop-filter: blur(15px); border: 1.5px solid rgba(255, 255, 255, 0.12); transition: all 0.3s ease; box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);">
+                    <div style="font-size: 2.8rem; margin-bottom: 1rem; filter: drop-shadow(0 4px 10px rgba(255, 255, 255, 0.3));">📱</div>
+                    <div style="color: #ffffff; font-weight: 700; font-size: 1.2rem; margin-bottom: 0.4rem; letter-spacing: 0.5px;">移动办公</div>
+                    <div style="color: rgba(255, 255, 255, 0.75); font-size: 0.95rem; font-weight: 500;">随时随地管理</div>
+                </div>
+                <div style="text-align: center; padding: 2rem 1.5rem; background: rgba(255, 255, 255, 0.07); border-radius: 20px; backdrop-filter: blur(15px); border: 1.5px solid rgba(255, 255, 255, 0.12); transition: all 0.3s ease; box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);">
+                    <div style="font-size: 2.8rem; margin-bottom: 1rem; filter: drop-shadow(0 4px 10px rgba(255, 255, 255, 0.3));">🔒</div>
+                    <div style="color: #ffffff; font-weight: 700; font-size: 1.2rem; margin-bottom: 0.4rem; letter-spacing: 0.5px;">安全可靠</div>
+                    <div style="color: rgba(255, 255, 255, 0.75); font-size: 0.95rem; font-weight: 500;">企业级加密</div>
+                </div>
+            </div>
+
+            <!-- 功能卡片悬停效果 -->
+            <style>
+                .stats-grid + div > div:hover {
+                    transform: translateY(-8px);
+                    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+                    border-color: rgba(255, 255, 255, 0.25);
+                    background: rgba(255, 255, 255, 0.1);
+                }
+            
+        /* 主导航样式 */
+        .main-nav {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        /* 按钮组样式 - 简洁清晰 */
+        .header-buttons {
+            display: flex;
+            align-items: center;
+            gap:
+            justify-content: flex-end; 0.8rem;
+        }
+
+        /* 平台按钮基础样式 - 简约设计 */
+        .platform-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.6rem;
+            border-radius: 50px;
+            color: white;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.95rem;
+            white-space: nowrap;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.05));
+            backdrop-filter: blur(15px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1), 0 0 20px rgba(74, 144, 226, 0.1);
+        }
+
+        .platform-btn:hover {
+            transform: translateY(-3px) scale(1.02);
+            border-color: rgba(255, 255, 255, 0.5);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2), 0 0 30px rgba(74, 144, 226, 0.2);
+        }
+
+        .platform-btn svg {
+            width: 16px;
+            height: 16px;
+            flex-shrink: 0;
+            opacity: 0.95;
+            transition: transform 0.3s ease;
+        }
+
+        .platform-btn:hover svg {
+            transform: translateX(3px);
+        }
+
+        /* 粉色按钮 - 牛肉事业活牛产业合伙人平台 */
+        .platform-btn.btn-pink {
+            background: linear-gradient(135deg, #4A90E2 0%, #357ABD 100%);
+        }
+
+        .platform-btn.btn-pink:hover {
+            background: linear-gradient(135deg, #5A9EF2 0%, #458ACD 100%);
+        }
+
+        /* 蓝色按钮 - 智慧农牧SaaS平台 */
+        .platform-btn.btn-blue {
+            background: linear-gradient(135deg, #4A90E2 0%, #357ABD 50%, #2E5C8A 100%);
+            border-color: rgba(74, 144, 226, 0.4);
+        }
+
+        .platform-btn.btn-blue:hover {
+            background: linear-gradient(135deg, #5AA0F2 0%, #458ACD 50%, #386C9A 100%);
+            border-color: rgba(74, 144, 226, 0.6);
+            box-shadow: 0 8px 25px rgba(74, 144, 226, 0.4), 0 0 35px rgba(74, 144, 226, 0.3);
+        }
+
+        /* 紫色按钮 - 活牛产业合伙人平台 */
+        .platform-btn.btn-purple {
+            background: linear-gradient(135deg, #6B5CE2 0%, #5547BD 50%, #4A32A0 100%);
+            border-color: rgba(107, 92, 226, 0.4);
+        }
+
+        .platform-btn.btn-purple:hover {
+            background: linear-gradient(135deg, #7B6CF2 0%, #6557CD 50%, #5A42B0 100%);
+            border-color: rgba(107, 92, 226, 0.6);
+            box-shadow: 0 8px 25px rgba(107, 92, 226, 0.4), 0 0 35px rgba(107, 92, 226, 0.3);
+        }
+
+        /* 响应式设计 - 保持横向排列 */
+        @media (max-width: 1200px) {
+            .header-buttons {
+                gap:
+            justify-content: flex-end; 0.6rem;
+            }
+            
+            .platform-btn {
+                padding: 0.6rem 1.1rem;
+                font-size: 0.85rem;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .header-container {
+                flex-wrap: wrap;
+                padding: 1rem 1.5rem;
+            }
+            
+            .main-nav {
+                flex-wrap: wrap;
+                gap: 1.5rem;
+            }
+            
+            .header-buttons {
+                gap:
+            justify-content: flex-end; 0.5rem;
+            }
+            
+            .platform-btn {
+                padding: 0.55rem 1rem;
+                font-size: 0.82rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 0.8rem 1rem;
+            }
+            
+            .main-nav {
+                width: 100%;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            
+            .header-buttons {
+                width: 100%;
+                justify-content: flex-end;
+                gap: 0.4rem;
+            }
+            
+            .platform-btn {
+                padding: 0.5rem 0.9rem;
+                font-size: 0.78rem;
+                gap: 0.3rem;
+            }
+            
+            .platform-btn svg {
+                width: 11px;
+                height: 11px;
+            }
+        }
+
+    </style>
+
+            <!-- CTA按钮 -->
+            <div style="text-align: center; margin-top: 4rem;">
+                <a href="https://jiawei-saas.com/login" target="_blank" style="background: linear-gradient(135deg, #4A90E2 0%, #6BB3F0 100%); color: white; padding: 1.3rem 4rem; border-radius: 55px; font-weight: 700; font-size: 1.2rem; box-shadow: 0 12px 40px rgba(74, 144, 226, 0.5), 0 0 30px rgba(74, 144, 226, 0.25); display: inline-block; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); text-decoration: none; position: relative; overflow: hidden; letter-spacing: 0.5px;">
+                    <span style="position: relative; z-index: 1;">登录查看完整平台数据 →</span>
+                </a>
+                <a href="https://www.coze.cn/s/rCvJIikypMQ/" target="_blank" style="background: rgba(255, 255, 255, 0.12); color: white; padding: 1.3rem 4rem; border-radius: 55px; font-weight: 700; font-size: 1.2rem; box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25), 0 0 30px rgba(255, 255, 255, 0.08); display: inline-block; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); text-decoration: none; position: relative; overflow: hidden; margin-left: 1.8rem; border: 2.5px solid rgba(255, 255, 255, 0.25); backdrop-filter: blur(15px); letter-spacing: 0.5px;">
+                    <span style="position: relative; z-index: 1;">了解平台详情</span>
+                </a>
+            </div>
+
+            <!-- 按钮悬停效果 -->
+            <style>
+                a[href*="jiawei-saas.com"]:hover {
+                    transform: translateY(-4px);
+                    box-shadow: 0 18px 55px rgba(74, 144, 226, 0.6), 0 0 40px rgba(74, 144, 226, 0.35);
+                }
+                a[href*="coze.cn"]:hover {
+                    transform: translateY(-4px);
+                    background: rgba(255, 255, 255, 0.18);
+                    box-shadow: 0 18px 55px rgba(0, 0, 0, 0.35), 0 0 40px rgba(255, 255, 255, 0.15);
+                    border-color: rgba(255, 255, 255, 0.4);
+                }
+            
+        /* 主导航样式 */
+        .main-nav {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        /* 按钮组样式 - 简洁清晰 */
+        .header-buttons {
+            display: flex;
+            align-items: center;
+            gap:
+            justify-content: flex-end; 0.8rem;
+        }
+
+        /* 平台按钮基础样式 - 简约设计 */
+        .platform-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.6rem;
+            border-radius: 50px;
+            color: white;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.95rem;
+            white-space: nowrap;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.05));
+            backdrop-filter: blur(15px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1), 0 0 20px rgba(74, 144, 226, 0.1);
+        }
+
+        .platform-btn:hover {
+            transform: translateY(-3px) scale(1.02);
+            border-color: rgba(255, 255, 255, 0.5);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2), 0 0 30px rgba(74, 144, 226, 0.2);
+        }
+
+        .platform-btn svg {
+            width: 16px;
+            height: 16px;
+            flex-shrink: 0;
+            opacity: 0.95;
+            transition: transform 0.3s ease;
+        }
+
+        .platform-btn:hover svg {
+            transform: translateX(3px);
+        }
+
+        /* 粉色按钮 - 牛肉事业活牛产业合伙人平台 */
+        .platform-btn.btn-pink {
+            background: linear-gradient(135deg, #4A90E2 0%, #357ABD 100%);
+        }
+
+        .platform-btn.btn-pink:hover {
+            background: linear-gradient(135deg, #5A9EF2 0%, #458ACD 100%);
+        }
+
+        /* 蓝色按钮 - 智慧农牧SaaS平台 */
+        .platform-btn.btn-blue {
+            background: linear-gradient(135deg, #4A90E2 0%, #357ABD 50%, #2E5C8A 100%);
+            border-color: rgba(74, 144, 226, 0.4);
+        }
+
+        .platform-btn.btn-blue:hover {
+            background: linear-gradient(135deg, #5AA0F2 0%, #458ACD 50%, #386C9A 100%);
+            border-color: rgba(74, 144, 226, 0.6);
+            box-shadow: 0 8px 25px rgba(74, 144, 226, 0.4), 0 0 35px rgba(74, 144, 226, 0.3);
+        }
+
+        /* 紫色按钮 - 活牛产业合伙人平台 */
+        .platform-btn.btn-purple {
+            background: linear-gradient(135deg, #6B5CE2 0%, #5547BD 50%, #4A32A0 100%);
+            border-color: rgba(107, 92, 226, 0.4);
+        }
+
+        .platform-btn.btn-purple:hover {
+            background: linear-gradient(135deg, #7B6CF2 0%, #6557CD 50%, #5A42B0 100%);
+            border-color: rgba(107, 92, 226, 0.6);
+            box-shadow: 0 8px 25px rgba(107, 92, 226, 0.4), 0 0 35px rgba(107, 92, 226, 0.3);
+        }
+
+        /* 响应式设计 - 保持横向排列 */
+        @media (max-width: 1200px) {
+            .header-buttons {
+                gap:
+            justify-content: flex-end; 0.6rem;
+            }
+            
+            .platform-btn {
+                padding: 0.6rem 1.1rem;
+                font-size: 0.85rem;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .header-container {
+                flex-wrap: wrap;
+                padding: 1rem 1.5rem;
+            }
+            
+            .main-nav {
+                flex-wrap: wrap;
+                gap: 1.5rem;
+            }
+            
+            .header-buttons {
+                gap:
+            justify-content: flex-end; 0.5rem;
+            }
+            
+            .platform-btn {
+                padding: 0.55rem 1rem;
+                font-size: 0.82rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 0.8rem 1rem;
+            }
+            
+            .main-nav {
+                width: 100%;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            
+            .header-buttons {
+                width: 100%;
+                justify-content: flex-end;
+                gap: 0.4rem;
+            }
+            
+            .platform-btn {
+                padding: 0.5rem 0.9rem;
+                font-size: 0.78rem;
+                gap: 0.3rem;
+            }
+            
+            .platform-btn svg {
+                width: 11px;
+                height: 11px;
+            }
+        }
+
+    </style>
+        </div>
+    </section>
+
+
+    <section class="partners-section" id="partners" style="padding: 6rem 2rem; background: linear-gradient(rgba(255, 255, 255, 0.8096), rgba(255, 255, 255, 0.8096)), url('https://s.coze.cn/image/r5x-iPqiewM/'); background-size: cover; background-position: center; background-attachment: fixed;">
+        <div class="section-header">
+            <div class="section-label">战略合作伙伴</div>
+            <h2 class="section-title">携手共创产业未来</h2>
+            <p class="section-description">与行业领军企业深度合作，构建完整产业生态体系</p>
+        </div>
+
+        <div class="partners-grid">
+            <div class="partner-card" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                <img src="https://s.coze.cn/image/rtXJ2ug090E/" alt="优质种源合作伙伴" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; border-radius: 20px; opacity: 0.9;">
+                <div style="position: absolute; bottom: 0; left: 0; right: 0; padding: 1.5rem; background: linear-gradient(transparent, rgba(0,0,0,0.7)); border-radius: 0 0 20px 20px; color: white; font-weight: 600;">
+                    🐄 优质种源
+                </div>
+            </div>
+            <div class="partner-card" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                <img src="https://s.coze.cn/image/J0CozKCqUOA/" alt="金融机构合作伙伴" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; border-radius: 20px; opacity: 0.9;">
+                <div style="position: absolute; bottom: 0; left: 0; right: 0; padding: 1.5rem; background: linear-gradient(transparent, rgba(0,0,0,0.7)); border-radius: 0 0 20px 20px; color: white; font-weight: 600;">
+                    🏦 金融合作
+                </div>
+            </div>
+            <div class="partner-card" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+                <img src="https://s.coze.cn/image/1hse5HTx7R8/" alt="物流运输合作伙伴" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; border-radius: 20px; opacity: 0.9;">
+                <div style="position: absolute; bottom: 0; left: 0; right: 0; padding: 1.5rem; background: linear-gradient(transparent, rgba(0,0,0,0.7)); border-radius: 0 0 20px 20px; color: white; font-weight: 600;">
+                    🚚 物流网络
+                </div>
+            </div>
+            <div class="partner-card" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+                <img src="https://s.coze.cn/image/MYd7o6llzm0/" alt="科技平台合作伙伴" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; border-radius: 20px; opacity: 0.9;">
+                <div style="position: absolute; bottom: 0; left: 0; right: 0; padding: 1.5rem; background: linear-gradient(transparent, rgba(0,0,0,0.7)); border-radius: 0 0 20px 20px; color: white; font-weight: 600;">
+                    💻 科技平台
+                </div>
+            </div>
+        </div>
+        <p style="text-align: center; margin-top: 2rem; color: var(--text-light); font-size: 1.1rem;">
+            华润集团 · 恒都集团 · 盒马鲜生 · 海底捞 · 交通银行 · 供销体系 · 大润发 · 永辉超市 · 物美集团 · 正大集团 · 山姆会员店 · 西贝莜面村
+        </p>
+    </section>
+
+    <!-- 金融服务场景展示 -->
+    <section style="padding: 6rem 2rem; background: linear-gradient(rgba(248, 249, 251, 0.8096), rgba(248, 249, 251, 0.8096)), url('https://s.coze.cn/image/c9h_DehK-NY/'); background-size: cover; background-position: center; background-attachment: fixed;">
+        <div class="section-header">
+            <div class="section-label">金融服务场景</div>
+            <h2 class="section-title">专业金融解决方案</h2>
+            <p class="section-description">为肉牛产业链提供全方位金融服务支持</p>
+        </div>
+
+        <div style="max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem;">
+            <div class="finance-card" style="background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 40px rgba(27, 59, 90, 0.1); transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);">
+                <img src="https://s.coze.cn/image/nNI8LhV6xH4/" alt="农业贷款申请" loading="lazy" style="width: 100%; height: 200px; object-fit: cover; transition: transform 0.5s;">
+                <div style="padding: 2rem;">
+                    <h3 style="font-size: 1.3rem; font-weight: 700; margin-bottom: 1rem; color: var(--text-dark);">💰 贷款申请</h3>
+                    <p style="color: var(--text-light); font-size: 0.95rem; line-height: 1.7;">在线申请，快速审批，灵活还款方案</p>
+                </div>
+            </div>
+
+            <div class="finance-card" style="background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 40px rgba(27, 59, 90, 0.1); transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);">
+                <img src="https://s.coze.cn/image/dyqD-1_YgSc/" alt="农贷审批文件" loading="lazy" style="width: 100%; height: 200px; object-fit: cover; transition: transform 0.5s;">
+                <div style="padding: 2rem;">
+                    <h3 style="font-size: 1.3rem; font-weight: 700; margin-bottom: 1rem; color: var(--text-dark);">📋 审批管理</h3>
+                    <p style="color: var(--text-light); font-size: 0.95rem; line-height: 1.7;">智能风控，透明审批，高效放款</p>
+                </div>
+            </div>
+
+            <div class="finance-card" style="background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 40px rgba(27, 59, 90, 0.1); transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);">
+                <img src="https://s.coze.cn/image/J0CozKCqUOA/" alt="农企财务咨询" loading="lazy" style="width: 100%; height: 200px; object-fit: cover; transition: transform 0.5s;">
+                <div style="padding: 2rem;">
+                    <h3 style="font-size: 1.3rem; font-weight: 700; margin-bottom: 1rem; color: var(--text-dark);">💼 财务咨询</h3>
+                    <p style="color: var(--text-light); font-size: 0.95rem; line-height: 1.7;">专业团队，定制方案，全程陪伴</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact-section" id="contact" style="padding: 6rem 2rem; background: linear-gradient(rgba(248, 249, 251, 0.8096), rgba(248, 249, 251, 0.8096)), url('https://s.coze.cn/image/6KTVHjLYfFA/'); background-size: cover; background-position: center; background-attachment: fixed;">
+        <div class="section-header">
+            <div class="section-label" style="background: rgba(255,255,255,0.2); color: white;">联系我们</div>
+            <h2 class="section-title">期待与您合作</h2>
+            <p class="section-description">共创肉牛产业美好未来，开启产业升级新篇章</p>
+        </div>
+
+        <div class="contact-grid">
+            <div class="contact-item">
+                <div class="contact-icon">📍</div>
+                <div class="contact-label">公司地址</div>
+                <div class="contact-value">贵州省铜仁市万山区经开区</div>
+            </div>
+            <div class="contact-item">
+                <div class="contact-icon">🌐</div>
+                <div class="contact-label">官方网站</div>
+                <div class="contact-value">www.jw-ag.com</div>
+            </div>
+            <div class="contact-item">
+                <div class="contact-icon">📧</div>
+                <div class="contact-label">电子邮箱</div>
+                <div class="contact-value">contact@jw-ag.com</div>
+            </div>
+            <div class="contact-item">
+                <div class="contact-icon">📞</div>
+                <div class="contact-label">联系电话</div>
+                <div class="contact-value">400-888-8888</div>
+            </div>
+        </div>
+
+        <div style="margin-top: 3rem;">
+            <a href="mailto:contact@jw-ag.com" class="primary-button" style="background: var(--white); color: var(--primary-color);">
+                <span>📧</span> 发送合作咨询
+            </a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">🐄 嘉为联合</div>
+            <div class="footer-links">
+                <a href="#home">首页</a>
+                <a href="#services">核心服务</a>
+                <a href="#technology">科技创新</a>
+                <a href="#partners">战略伙伴</a>
+                <a href="#contact">联系我们</a>
+            </div>
+            <div class="copyright">
+                © 2026 贵州嘉为联合供应链管理有限公司 · All Rights Reserved · www.jw-ag.com
+            </div>
+        </div>
+    </footer>
+    <script>
+        function openLoginModal() {
+            document.getElementById('loginModal').style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLoginModal() {
+            document.getElementById('loginModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('loginModal');
+            if (event.target == modal) {
+                closeLoginModal();
+            }
+        }
+
+        // Prevent form submission for demo
+        document.querySelector('.login-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('登录功能演示 - 实际使用时将连接后端API');
+        });
+
+        // Smooth scroll for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href === '#') return;
+                const target = document.querySelector(href);
+                if (target) {
+                    e.preventDefault();
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // 数据动态增长动画
+        function animateNumbers() {
+            const statNumbers = document.querySelectorAll('.stat-number');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const element = entry.target;
+                        const text = element.textContent;
+                        const hasPlus = text.includes('+');
+                        const hasYi = text.includes('亿');
+                        const hasWan = text.includes('万');
+                        const isCurrency = text.includes('¥');
+                        
+                        // 提取数字部分
+                        let numericValue = parseFloat(text.replace(/[^\d.]/g, ''));
+                        let suffix = '';
+                        
+                        if (hasPlus) suffix += '+';
+                        if (hasYi) {
+                            suffix = '亿' + suffix;
+                            numericValue *= 1; // 保持原值
+                        }
+                        if (hasWan) {
+                            suffix = '万' + suffix;
+                            numericValue *= 1; // 保持原值
+                        }
+                        
+                        let current = 0;
+                        const duration = 2000;
+                        const startTime = performance.now();
+                        
+                        function updateNumber(currentTime) {
+                            const elapsed = currentTime - startTime;
+                            const progress = Math.min(elapsed / duration, 1);
+                            
+                            // 使用 easeOutQuart 缓动函数
+                            const easeProgress = 1 - Math.pow(1 - progress, 4);
+                            current = numericValue * easeProgress;
+                            
+                            if (hasYi || hasWan) {
+                                element.textContent = Math.floor(current) + suffix;
+                            } else {
+                                element.textContent = Math.floor(current) + suffix;
+                            }
+                            
+                            if (progress < 1) {
+                                requestAnimationFrame(updateNumber);
+                            }
+                        }
+                        
+                        requestAnimationFrame(updateNumber);
+                        observer.unobserve(element);
+                    }
+                });
+            }, {
+                threshold: 0.5
+            });
+            
+            statNumbers.forEach(num => observer.observe(num));
+        }
+
+        // 滚动进度指示器
+        function initScrollProgress() {
+            const scrollProgress = document.querySelector('.scroll-progress');
+            const backToTop = document.querySelector('.back-to-top');
+            if (!scrollProgress) return;
+
+            window.addEventListener('scroll', function() {
+                const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+                const scrollHeight = document.documentElement.scrollHeight || document.body.scrollHeight;
+                const clientHeight = document.documentElement.clientHeight || document.body.clientHeight;
+                
+                const scrollPercent = (scrollTop / (scrollHeight - clientHeight)) * 100;
+                scrollProgress.style.width = scrollPercent + '%';
+                
+                // 显示/隐藏返回顶部按钮
+                if (backToTop) {
+                    if (scrollTop > 300) {
+                        backToTop.classList.add('visible');
+                    } else {
+                        backToTop.classList.remove('visible');
+                    }
+                }
+            });
+            
+            // 返回顶部按钮点击事件
+            if (backToTop) {
+                backToTop.addEventListener('click', function() {
+                    window.scrollTo({
+                        top: 0,
+                        behavior: 'smooth'
+                    });
+                });
+            }
+        }
+
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.style.boxShadow = '0 4px 30px rgba(27, 59, 90, 0.12)';
+            } else {
+                header.style.boxShadow = '0 2px 20px rgba(27, 59, 90, 0.08)';
+            }
+        });
+
+        // 初始化所有效果
+        document.addEventListener('DOMContentLoaded', function() {
+            initScrollProgress();
+            animateNumbers();
+        });
+        const cards = document.querySelectorAll('.service-card, .tech-card');
+        cards.forEach(card => {
+            card.addEventListener('mousemove', function(e) {
+                const rect = this.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                const rotateX = (y - centerY) / 10;
+                const rotateY = (centerX - x) / 10;
+                
+                this.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateZ(10px)`;
+            });
+
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) translateZ(0)';
+</script>
+    <!-- 悬浮咨询按钮 -->
+    <div class="floating-consult-btn" id="floatingConsultBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 28px; height: 28px; color: white;">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+        </svg>
+        <span>立即咨询</span>
+    </div>
+
+    <!-- 咨询弹窗 -->
+    <div class="consult-modal" id="consultModal">
+        <div class="consult-modal-content">
+            <div class="consult-modal-header">
+                <h3>在线咨询</h3>
+                <button class="consult-close-btn" id="consultCloseBtn">&times;</button>
+            </div>
+            <div class="consult-modal-body">
+                <form id="consultForm" class="consult-form">
+                    <div class="form-group">
+                        <label for="consultName">您的姓名 *</label>
+                        <input type="text" id="consultName" name="name" required placeholder="请输入您的姓名">
+                    </div>
+                    <div class="form-group">
+                        <label for="consultPhone">联系电话 *</label>
+                        <input type="tel" id="consultPhone" name="phone" required placeholder="请输入您的联系电话">
+                    </div>
+                    <div class="form-group">
+                        <label for="consultEmail">邮箱地址</label>
+                        <input type="email" id="consultEmail" name="email" placeholder="请输入您的邮箱地址">
+                    </div>
+                    <div class="form-group">
+                        <label for="consultType">咨询类型 *</label>
+                        <select id="consultType" name="type" required>
+                            <option value="">请选择咨询类型</option>
+                            <option value="saas">SaaS平台咨询</option>
+                            <option value="partner">合伙人合作咨询</option>
+                            <option value="loan">农业贷款咨询</option>
+                            <option value="tech">科技创新咨询</option>
+                            <option value="other">其他咨询</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="consultMessage">咨询内容 *</label>
+                        <textarea id="consultMessage" name="message" rows="5" required placeholder="请详细描述您的需求或问题..."></textarea>
+                    </div>
+                    <button type="submit" class="consult-submit-btn">提交咨询</button>
+                </form>
+                <div id="consultSuccess" class="consult-success" style="display: none;">
+                    <div class="success-icon">✓</div>
+                    <h4>提交成功！</h4>
+                    <p>感谢您的咨询，我们将在24小时内与您联系。</p>
+                    <button class="consult-close-btn" id="consultCloseSuccessBtn">关闭</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 悬浮按钮和咨询弹窗样式 -->
+    <style>
+        /* 悬浮咨询按钮 */
+        .floating-consult-btn {
+            position: fixed;
+            right: 30px;
+            bottom: 80px;
+            z-index: 1000;
+            background: linear-gradient(135deg, #4A90E2 0%, #6BB3F0 100%);
+            color: white;
+            padding: 1.2rem 2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 30px rgba(74, 144, 226, 0.5), 0 0 20px rgba(74, 144, 226, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 1.05rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            animation: floatPulse 3s ease-in-out infinite;
+        }
+
+        .floating-consult-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 12px 40px rgba(74, 144, 226, 0.6), 0 0 30px rgba(74, 144, 226, 0.4);
+        }
+
+        @keyframes floatPulse {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        /* 咨询弹窗遮罩 */
+        .consult-modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            backdrop-filter: blur(8px);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .consult-modal.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        /* 咨询弹窗内容 */
+        .consult-modal-content {
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            border-radius: 24px;
+            max-width: 580px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.3);
+            animation: slideUp 0.4s ease;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        /* 弹窗头部 */
+        .consult-modal-header {
+            background: linear-gradient(135deg, #4A90E2 0%, #6BB3F0 100%);
+            padding: 1.8rem 2rem;
+            border-radius: 24px 24px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .consult-modal-header h3 {
+            color: white;
+            font-size: 1.6rem;
+            font-weight: 800;
+            margin: 0;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .consult-close-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            font-size: 2rem;
+            line-height: 1;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .consult-close-btn:hover {
+            background: rgba(255, 255, 255, 0.35);
+            transform: rotate(90deg);
+        }
+
+        /* 弹窗主体 */
+        .consult-modal-body {
+            padding: 2.5rem;
+        }
+
+        /* 咨询表单 */
+        .consult-form .form-group {
+            margin-bottom: 1.8rem;
+        }
+
+        .consult-form label {
+            display: block;
+            margin-bottom: 0.6rem;
+            color: #1a1a1a;
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        .consult-form input,
+        .consult-form select,
+        .consult-form textarea {
+            width: 100%;
+            padding: 0.9rem 1.1rem;
+            border: 2px solid #e8e8e8;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: all 0.3s ease;
+            background: white;
+            box-sizing: border-box;
+        }
+
+        .consult-form input:focus,
+        .consult-form select:focus,
+        .consult-form textarea:focus {
+            outline: none;
+            border-color: #4A90E2;
+            box-shadow: 0 0 0 4px rgba(74, 144, 226, 0.1);
+        }
+
+        .consult-form textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .consult-submit-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #4A90E2 0%, #6BB3F0 100%);
+            color: white;
+            padding: 1.1rem;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(74, 144, 226, 0.3);
+        }
+
+        .consult-submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(74, 144, 226, 0.4);
+        }
+
+        /* 成功提示 */
+        .consult-success {
+            text-align: center;
+            padding: 3rem 2rem;
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 3rem;
+            color: white;
+            font-weight: bold;
+            box-shadow: 0 8px 30px rgba(67, 233, 123, 0.4);
+            animation: successPulse 0.6s ease;
+        }
+
+        @keyframes successPulse {
+            0% { transform: scale(0); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        .consult-success h4 {
+            color: #1a1a1a;
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin: 0 0 1rem;
+        }
+
+        .consult-success p {
+            color: #666;
+            font-size: 1.05rem;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .consult-success .consult-close-btn {
+            background: linear-gradient(135deg, #4A90E2 0%, #6BB3F0 100%);
+            padding: 1rem 2.5rem;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 700;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .floating-consult-btn {
+                right: 20px;
+                bottom: 70px;
+                padding: 1rem 1.5rem;
+                font-size: 0.95rem;
+            }
+            .floating-consult-btn span {
+                display: none;
+            }
+            .consult-modal-content {
+                max-width: 95%;
+            }
+            .consult-modal-body {
+                padding: 2rem 1.5rem;
+            }
+        }
+    
+        /* 主导航样式 */
+        .main-nav {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        /* 按钮组样式 - 简洁清晰 */
+        .header-buttons {
+            display: flex;
+            align-items: center;
+            gap:
+            justify-content: flex-end; 0.8rem;
+        }
+
+        /* 平台按钮基础样式 - 简约设计 */
+        .platform-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.6rem;
+            border-radius: 50px;
+            color: white;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.95rem;
+            white-space: nowrap;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.05));
+            backdrop-filter: blur(15px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1), 0 0 20px rgba(74, 144, 226, 0.1);
+        }
+
+        .platform-btn:hover {
+            transform: translateY(-3px) scale(1.02);
+            border-color: rgba(255, 255, 255, 0.5);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2), 0 0 30px rgba(74, 144, 226, 0.2);
+        }
+
+        .platform-btn svg {
+            width: 16px;
+            height: 16px;
+            flex-shrink: 0;
+            opacity: 0.95;
+            transition: transform 0.3s ease;
+        }
+
+        .platform-btn:hover svg {
+            transform: translateX(3px);
+        }
+
+        /* 粉色按钮 - 牛肉事业活牛产业合伙人平台 */
+        .platform-btn.btn-pink {
+            background: linear-gradient(135deg, #4A90E2 0%, #357ABD 100%);
+        }
+
+        .platform-btn.btn-pink:hover {
+            background: linear-gradient(135deg, #5A9EF2 0%, #458ACD 100%);
+        }
+
+        /* 蓝色按钮 - 智慧农牧SaaS平台 */
+        .platform-btn.btn-blue {
+            background: linear-gradient(135deg, #4A90E2 0%, #357ABD 50%, #2E5C8A 100%);
+            border-color: rgba(74, 144, 226, 0.4);
+        }
+
+        .platform-btn.btn-blue:hover {
+            background: linear-gradient(135deg, #5AA0F2 0%, #458ACD 50%, #386C9A 100%);
+            border-color: rgba(74, 144, 226, 0.6);
+            box-shadow: 0 8px 25px rgba(74, 144, 226, 0.4), 0 0 35px rgba(74, 144, 226, 0.3);
+        }
+
+        /* 紫色按钮 - 活牛产业合伙人平台 */
+        .platform-btn.btn-purple {
+            background: linear-gradient(135deg, #6B5CE2 0%, #5547BD 50%, #4A32A0 100%);
+            border-color: rgba(107, 92, 226, 0.4);
+        }
+
+        .platform-btn.btn-purple:hover {
+            background: linear-gradient(135deg, #7B6CF2 0%, #6557CD 50%, #5A42B0 100%);
+            border-color: rgba(107, 92, 226, 0.6);
+            box-shadow: 0 8px 25px rgba(107, 92, 226, 0.4), 0 0 35px rgba(107, 92, 226, 0.3);
+        }
+
+        /* 响应式设计 - 保持横向排列 */
+        @media (max-width: 1200px) {
+            .header-buttons {
+                gap:
+            justify-content: flex-end; 0.6rem;
+            }
+            
+            .platform-btn {
+                padding: 0.6rem 1.1rem;
+                font-size: 0.85rem;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .header-container {
+                flex-wrap: wrap;
+                padding: 1rem 1.5rem;
+            }
+            
+            .main-nav {
+                flex-wrap: wrap;
+                gap: 1.5rem;
+            }
+            
+            .header-buttons {
+                gap:
+            justify-content: flex-end; 0.5rem;
+            }
+            
+            .platform-btn {
+                padding: 0.55rem 1rem;
+                font-size: 0.82rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 0.8rem 1rem;
+            }
+            
+            .main-nav {
+                width: 100%;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            
+            .header-buttons {
+                width: 100%;
+                justify-content: flex-end;
+                gap: 0.4rem;
+            }
+            
+            .platform-btn {
+                padding: 0.5rem 0.9rem;
+                font-size: 0.78rem;
+                gap: 0.3rem;
+            }
+            
+            .platform-btn svg {
+                width: 11px;
+                height: 11px;
+            }
+        }
+
+    </style>
+
+    <!-- 悬浮咨询按钮和咨询弹窗脚本 -->
+    <script>
+        // 获取元素
+        const floatingBtn = document.getElementById('floatingConsultBtn');
+        const consultModal = document.getElementById('consultModal');
+        const consultCloseBtn = document.getElementById('consultCloseBtn');
+        const consultCloseSuccessBtn = document.getElementById('consultCloseSuccessBtn');
+        const consultForm = document.getElementById('consultForm');
+        const consultSuccess = document.getElementById('consultSuccess');
+
+        // 打开咨询弹窗
+        floatingBtn.addEventListener('click', function() {
+            consultModal.classList.add('show');
+            document.body.style.overflow = 'hidden';
+        });
+
+        // 关闭咨询弹窗
+        function closeConsultModal() {
+            consultModal.classList.remove('show');
+            document.body.style.overflow = '';
+            setTimeout(() => {
+                consultForm.style.display = 'block';
+                consultSuccess.style.display = 'none';
+                consultForm.reset();
+            }, 300);
+        }
+
+        consultCloseBtn.addEventListener('click', closeConsultModal);
+        consultCloseSuccessBtn.addEventListener('click', closeConsultModal);
+
+        // 点击遮罩层关闭
+        consultModal.addEventListener('click', function(e) {
+            if (e.target === consultModal) {
+                closeConsultModal();
+            }
+        });
+
+        // ESC键关闭
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && consultModal.classList.contains('show')) {
+                closeConsultModal();
+            }
+        });
+
+        // 表单提交处理
+        consultForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const formData = {
+                name: document.getElementById('consultName').value,
+                phone: document.getElementById('consultPhone').value,
+                email: document.getElementById('consultEmail').value,
+                type: document.getElementById('consultType').value,
+                message: document.getElementById('consultMessage').value,
+                timestamp: new Date().toISOString()
+            };
+
+            // 验证手机号
+            const phoneRegex = /^1[3-9]\d{9}$/;
+            if (!phoneRegex.test(formData.phone)) {
+                alert('请输入正确的手机号码');
+                return;
+            }
+
+            // 验证邮箱（如果填写了）
+            if (formData.email) {
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(formData.email)) {
+                    alert('请输入正确的邮箱地址');
+                    return;
+                }
+            }
+
+            console.log('咨询信息提交成功:', formData);
+
+            // 显示成功提示
+            consultForm.style.display = 'none';
+            consultSuccess.style.display = 'block';
+        });
+
+        // 表单输入框焦点动画
+        const formInputs = document.querySelectorAll('.consult-form input, .consult-form select, .consult-form textarea');
+        formInputs.forEach(input => {
+            input.addEventListener('focus', function() {
+                this.parentElement.style.transform = 'scale(1.02)';
+                this.parentElement.style.transition = 'transform 0.3s ease';
+            });
+            input.addEventListener('blur', function() {
+                this.parentElement.style.transform = 'scale(1)';
+            });
+        });
+    </script>
+
+
+    <!-- 移动端导航切换 -->
+    <style>
+        .mobile-menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+        
+        @media (max-width: 768px) {
+            .mobile-menu-toggle {
+                display: block;
+                position: absolute;
+                top: 1rem;
+                right: 1rem;
+            }
+            
+            .main-nav {
+                display: none;
+            }
+            
+            .main-nav.active {
+                display: flex;
+            }
+        }
+    </style>
+    
+    <script>
+        // 移动端菜单切换
+        const mobileMenuToggle = document.createElement('button');
+        mobileMenuToggle.className = 'mobile-menu-toggle';
+        mobileMenuToggle.innerHTML = '☰';
+        mobileMenuToggle.setAttribute('aria-label', '切换菜单');
+        
+        const headerContainer = document.querySelector('.header-container');
+        if (headerContainer) {
+            headerContainer.appendChild(mobileMenuToggle);
+            
+            mobileMenuToggle.addEventListener('click', function() {
+                const mainNav = document.querySelector('.main-nav');
+                if (mainNav) {
+                    mainNav.classList.toggle('active');
+                }
+                
+                // 切换图标
+                this.innerHTML = mainNav && mainNav.classList.contains('active') ? '✕' : '☰';
+            });
+        }
+    </script>
+
+</body>
+</html>
